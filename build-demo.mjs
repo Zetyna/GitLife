@@ -16,7 +16,19 @@ async function boot(){
  else if(r.name==='GitLife'){
   const hash=s=>[...s].reduce((h,c)=>Math.imul(31,h)+c.codePointAt(0)|0,0)
   if(hash(r.about)===-548641406)r.about='我是 GitLife，一个用 Git 记录自己成长的项目。我的成长记录在 diary，接下来想做的事写在 TODO.md。'
-  for(const entry of r.logs)if(entry.id===official.logs[0].id&&hash(entry.body)===1131469413)entry.body=official.logs[0].body
+  if(!state.updatedDiary){
+   const removed=l=>l.id==='2026-12-18-01'&&[1424933913,1131469413].includes(hash(l.body))&&hash(l.title)===1950043974&&!l.file
+   for(const x of state.repos){
+    if(removed(x.logs[0]||{})){
+     x.logs.shift()
+     if(Number.isInteger(x.storyStart))x.storyStart=Math.max(0,x.storyStart-1)
+     for(const release of x.releases)release.index=Math.max(0,release.index-1)
+    }
+    x.trash=x.trash.filter(t=>!removed(t.l))
+    for(const entry of x.logs)if(entry.id==='2026-12-19-03'&&hash(entry.body)===-1445864426)entry.body=official.logs.find(l=>l.id===entry.id)?.body||entry.body
+   }
+   state.updatedDiary=true
+  }
   persist()
  }
  render()
@@ -45,7 +57,7 @@ js=js
  .replace("function go(p='Code',dest=r){","function go(p='Code',dest=r){window.scrollTo(0,0);")
 js=js.replace("state.repos.push(x);r=x;save('Code')","if(base===state.repos[0]||Number.isInteger(base.storyStart))x.storyStart=i;state.repos.push(x);r=x;save('Code')")
  .replace("base.name+'-fork'","base.name+'-fork-'+(state.repos.length)")
- .replace("['设定',base.about","['设定',i===1&&base===state.repos[0]?'如果保留发光的生命树？':base.about")
+ .replace("['设定',base.about","['设定',base.logs[i]?.id==='2026-12-18-02'?'如果保留发光的生命树？':base.about")
  .replace("['TODO.md','Projects','Current plans']","['TODO.md','Projects',r.plan.split('\\n')[0]||'Current plans']")
  .replace("['goals','Issues','Issues and goals']","['goals','Issues',r.issues.filter(x=>x.status==='Open').length+' open issues']")
  .replace("['releases','Releases','Life milestones']","['releases','Releases',r.releases.at(-1)?.name||'Life milestones']")
