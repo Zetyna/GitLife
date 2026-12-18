@@ -40,3 +40,9 @@ writeFileSync(dest+'index.html',readFileSync('index.html','utf8').replace('<titl
 
 
 
+// Version the static asset so browsers revalidate the trial after releases.
+import {createHash} from 'node:crypto'
+js=js.replace("function guard(e){alert(", "function guard(e){const notice=document.createElement('p');notice.setAttribute('role','alert');notice.textContent=(").replace("e.message)}\ndocument.addEventListener", "e.message);(dlg.open?dlg:document.body).prepend(notice)}\ndocument.addEventListener")
+const revision=createHash('sha256').update(js).digest('hex').slice(0,10)
+writeFileSync(dest+'app.js',js)
+writeFileSync(dest+'index.html',readFileSync(dest+'index.html','utf8').replace('src="app.js"','src="app.js?v='+revision+'"'))
