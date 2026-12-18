@@ -1,6 +1,6 @@
 // Seed a normal, editable repository in the visitor's session.
 function seedProject(){
- const x=repo('GitLife','','我是 GitLife，Zetyna 的一份课程作业。我的成长记录在 diary，接下来想做的事写在 TODO.md。',official.logs.at(-1).date)
+ const x=repo('GitLife','','我是 GitLife，一个用 Git 记录自己成长的项目。我的成长记录在 diary，接下来想做的事写在 TODO.md。',official.logs.at(-1).date)
  x.logs=structuredClone(official.logs)
  x.plan=official.plan
  x.logs.at(-1).plan=x.plan

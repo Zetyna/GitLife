@@ -13,6 +13,12 @@ let state=JSON.parse(sessionStorage.getItem(trial)||'null')||{user:'Zetyna',repo
 function persist(){saved=JSON.stringify(state);sessionStorage.setItem(trial,saved)}
 async function boot(){
  if(!r){r=seedProject();state.repos.push(r);persist()}
+ else if(r.name==='GitLife'){
+  const hash=s=>[...s].reduce((h,c)=>Math.imul(31,h)+c.codePointAt(0)|0,0)
+  if(hash(r.about)===-548641406)r.about='我是 GitLife，一个用 Git 记录自己成长的项目。我的成长记录在 diary，接下来想做的事写在 TODO.md。'
+  for(const entry of r.logs)if(entry.id===official.logs[0].id&&hash(entry.body)===1131469413)entry.body=official.logs[0].body
+  persist()
+ }
  render()
 }
 function resetTrial(){if(confirm('清空本标签页试用记录并重置示例？')){sessionStorage.removeItem(trial);location.reload()}}
