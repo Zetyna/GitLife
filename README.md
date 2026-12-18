@@ -4,7 +4,7 @@
 
 [在线试用](https://zetyna.github.io/gitlife/)　·　[个人主页](https://zetyna.github.io/)
 
-试用版的首页是 GitLife 自己的[成长日记](life/diary)。从第二篇 Fork 一份，试试保留最初那棵发光的树。官方记录只读，访客副本仅在当前标签页临时保存。进入「我的试用仓库」还可以体验期末周示例、合并与撤销。模拟内容为预设情境。完整 AI 和本机持久化请运行本地版。
+试用版直接打开 Zetyna / GitLife。进入 [diary](life/diary) 阅读更新，打开 Issues 查看示例问题，编辑 [TODO.md](life/TODO.md) 或从一篇日记 Fork。改动只保存在当前标签页的临时副本中，模拟和 PR 建议使用预设内容。完整 AI 和本机持久化请运行本地版。
 
 ## 本地运行 0.2.0
 
